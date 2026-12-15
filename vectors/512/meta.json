@@ -1,0 +1,29 @@
+{
+ "n": 512,
+ "sx": 0.06780483215812623,
+ "source": "synthetic (Student-t, std 0.02, outlier columns x10)",
+ "group": 128,
+ "err_int8_x_only": 0.02030852991538912,
+ "formats": {
+  "fp32": {
+   "row_bytes": 2048,
+   "total_bytes": 1048576,
+   "rel_l2_err": 0.0
+  },
+  "int16": {
+   "row_bytes": 1024,
+   "total_bytes": 524288,
+   "rel_l2_err": 0.020308457807896217
+  },
+  "int8": {
+   "row_bytes": 512,
+   "total_bytes": 262144,
+   "rel_l2_err": 0.031774240430924305
+  },
+  "int4": {
+   "row_bytes": 288,
+   "total_bytes": 147456,
+   "rel_l2_err": 0.25802433148640186
+  }
+ }
+}

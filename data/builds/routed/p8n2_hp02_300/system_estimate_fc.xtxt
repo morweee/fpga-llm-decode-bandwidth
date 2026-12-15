@@ -1,0 +1,99 @@
+===============================================================================
+Version:    v++ v2023.2 (64-bit)
+Build:      SW Build 4026344 on 2023-10-11-15:42:10
+Copyright:  Copyright 1986-2023 Xilinx, Inc. All Rights Reserved.
+Created:    Thu Nov 19 00:21:36 2026
+===============================================================================
+
+-------------------------------------------------------------------------------
+Design Name:             fc
+Target Device:           avnet.com:u96v2_sbc_base:u96v2_sbc_base:1.0
+Target Clock:            150.000000MHz
+Total number of kernels: 1
+-------------------------------------------------------------------------------
+
+Kernel Summary
+Kernel Name  Type  Target              OpenCL Library  Compute Units
+-----------  ----  ------------------  --------------  -------------
+krnl_fc      c     fpga0:OCL_REGION_0  fc              1
+
+
+-------------------------------------------------------------------------------
+OpenCL Binary:     fc
+Kernels mapped to: clc_region
+
+Timing Information (MHz)
+Compute Unit  Kernel Name  Module Name                                        Target Frequency  Estimated Frequency
+------------  -----------  -------------------------------------------------  ----------------  -------------------
+krnl_fc_1     krnl_fc      entry_proc1                                        303.030304        830.564758
+krnl_fc_1     krnl_fc      fc_load_Pipeline_load_x                            303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_load_Pipeline_load_iters_load_beats             303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_load                                            303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_compute_1_Pipeline_keep_x                       303.030304        458.50528
+krnl_fc_1     krnl_fc      fc_compute_1_Pipeline_compute_iters_compute_beats  303.030304        426.43924
+krnl_fc_1     krnl_fc      fc_compute_1                                       303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_store_Pipeline_store_rows                       303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_store                                           303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_engine                                          303.030304        415.110016
+krnl_fc_1     krnl_fc      entry_proc                                         303.030304        830.564758
+krnl_fc_1     krnl_fc      fc_load_3_Pipeline_load_x                          303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_load_3_Pipeline_load_iters_load_beats           303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_load_3                                          303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_compute_Pipeline_keep_x                         303.030304        458.50528
+krnl_fc_1     krnl_fc      fc_compute_Pipeline_compute_iters_compute_beats    303.030304        426.43924
+krnl_fc_1     krnl_fc      fc_compute                                         303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_store_4_Pipeline_store_rows                     303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_store_4                                         303.030304        415.110016
+krnl_fc_1     krnl_fc      fc_engine_2                                        303.030304        415.110016
+krnl_fc_1     krnl_fc      krnl_fc                                            303.030304        415.110016
+
+Latency Information
+Compute Unit  Kernel Name  Module Name                                        Start Interval  Best (cycles)  Avg (cycles)  Worst (cycles)  Best (absolute)  Avg (absolute)  Worst (absolute)
+------------  -----------  -------------------------------------------------  --------------  -------------  ------------  --------------  ---------------  --------------  ----------------
+krnl_fc_1     krnl_fc      entry_proc1                                        0               0              0             0               0 ns             0 ns            0 ns
+krnl_fc_1     krnl_fc      fc_load_Pipeline_load_x                            4171            4171           4171          4171            13.764 us        13.764 us       13.764 us
+krnl_fc_1     krnl_fc      fc_load_Pipeline_load_iters_load_beats             undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      fc_load                                            undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      fc_compute_1_Pipeline_keep_x                       4099            4099           4099          4099            13.527 us        13.527 us       13.527 us
+krnl_fc_1     krnl_fc      fc_compute_1_Pipeline_compute_iters_compute_beats  undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      fc_compute_1                                       undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      fc_store_Pipeline_store_rows                       1096 ~ 4168     1096           2632          4168            3.617 us         8.686 us        13.754 us
+krnl_fc_1     krnl_fc      fc_store                                           undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      fc_engine                                          undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      entry_proc                                         0               0              0             0               0 ns             0 ns            0 ns
+krnl_fc_1     krnl_fc      fc_load_3_Pipeline_load_x                          4171            4171           4171          4171            13.764 us        13.764 us       13.764 us
+krnl_fc_1     krnl_fc      fc_load_3_Pipeline_load_iters_load_beats           undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      fc_load_3                                          undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      fc_compute_Pipeline_keep_x                         4099            4099           4099          4099            13.527 us        13.527 us       13.527 us
+krnl_fc_1     krnl_fc      fc_compute_Pipeline_compute_iters_compute_beats    undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      fc_compute                                         undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      fc_store_4_Pipeline_store_rows                     1096 ~ 4168     1096           2632          4168            3.617 us         8.686 us        13.754 us
+krnl_fc_1     krnl_fc      fc_store_4                                         undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      fc_engine_2                                        undef           undef          undef         undef           undef            undef           undef
+krnl_fc_1     krnl_fc      krnl_fc                                            undef           undef          undef         undef           undef            undef           undef
+
+Area Information
+Compute Unit  Kernel Name  Module Name                                        FF     LUT    DSP  BRAM  URAM
+------------  -----------  -------------------------------------------------  -----  -----  ---  ----  ----
+krnl_fc_1     krnl_fc      entry_proc1                                        3      29     0    0     0
+krnl_fc_1     krnl_fc      fc_load_Pipeline_load_x                            444    672    0    0     0
+krnl_fc_1     krnl_fc      fc_load_Pipeline_load_iters_load_beats             534    381    0    0     0
+krnl_fc_1     krnl_fc      fc_load                                            1726   1814   0    0     0
+krnl_fc_1     krnl_fc      fc_compute_1_Pipeline_keep_x                       68     126    0    0     0
+krnl_fc_1     krnl_fc      fc_compute_1_Pipeline_compute_iters_compute_beats  1500   1216   0    0     0
+krnl_fc_1     krnl_fc      fc_compute_1                                       2326   2485   0    16    0
+krnl_fc_1     krnl_fc      fc_store_Pipeline_store_rows                       447    653    0    0     0
+krnl_fc_1     krnl_fc      fc_store                                           742    1117   0    0     0
+krnl_fc_1     krnl_fc      fc_engine                                          5647   6044   0    24    0
+krnl_fc_1     krnl_fc      entry_proc                                         3      29     0    0     0
+krnl_fc_1     krnl_fc      fc_load_3_Pipeline_load_x                          444    672    0    0     0
+krnl_fc_1     krnl_fc      fc_load_3_Pipeline_load_iters_load_beats           534    381    0    0     0
+krnl_fc_1     krnl_fc      fc_load_3                                          1826   1852   0    0     0
+krnl_fc_1     krnl_fc      fc_compute_Pipeline_keep_x                         68     126    0    0     0
+krnl_fc_1     krnl_fc      fc_compute_Pipeline_compute_iters_compute_beats    1500   1216   0    0     0
+krnl_fc_1     krnl_fc      fc_compute                                         2454   2523   0    16    0
+krnl_fc_1     krnl_fc      fc_store_4_Pipeline_store_rows                     447    653    0    0     0
+krnl_fc_1     krnl_fc      fc_store_4                                         790    1140   0    0     0
+krnl_fc_1     krnl_fc      fc_engine_2                                        5923   6143   0    24    0
+krnl_fc_1     krnl_fc      krnl_fc                                            13977  14971  0    80    0
+-------------------------------------------------------------------------------

@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  laptop-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kernel as plain C++ against the references
+        run: make -C hw test test-alt test-rd test-conc
+      - name: Analysis reproduces the committed model table
+        run: |
+          python3 -I sw/analyze.py data/board/2026-12-01/results.csv --md /tmp/grid.md
+          diff data/analysis/grid_vs_model.md /tmp/grid.md
+      - name: Build index is current
+        run: |
+          python3 -I sw/collect_builds.py
+          git diff --exit-code data/builds/builds.csv

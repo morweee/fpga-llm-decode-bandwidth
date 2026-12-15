@@ -1,0 +1,10 @@
+INFO: fp32, NPORTS=1, PORT_BYTES=8, LANES=2, n=4096, weight stream 67108864 bytes
+
+krnl_fc fp32 NPORTS=1 PORT_BYTES=8  n=4096  n_iter=100  n_calls=20
+latency per inference   median 28.346656 ms  (min 28.342574, max 28.361951)
+single-inference call   28.687830 ms  (includes launch cost)
+weight bytes per inf    67108864
+achieved bandwidth      2.3674e+09 bytes/s  (55.52% of 4.264e9 LPDDR4 peak, 197.29% of 1 x 1.2e+09 port limit)
+ARM baseline (4 thr)    38.778170 ms per inference, same packed data
+check vs C++ reference  0 mismatches; rel L2 error vs fp64 truth 2.163e-07
+TEST PASSED

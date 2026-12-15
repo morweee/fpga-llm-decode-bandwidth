@@ -1,0 +1,44 @@
+point p8n1_rd_300, clock 300 MHz, xclbin md5 61b75315469da4a93f1b685378a51bc5, 5 runs, ARM 4 threads, concurrent 1, load 0.85
+run 1: median 7.191138 ms, ARM 7.941100 ms, PASSED
+  concurrent: 8.732719,1.9212e+09,2.8534e+08,2.2066e+09,2.2015e+09,2.2086e+09,2.3330e+09,2.1127e+09  (kernel ms, kernel B/s, ARM B/s, sum B/s, sum min, sum max, kernel alone, ARM alone)
+run 2: median 7.191579 ms, ARM 7.914000 ms, PASSED
+  concurrent: 8.732783,1.9212e+09,2.8548e+08,2.2067e+09,2.2048e+09,2.2083e+09,2.3329e+09,2.1199e+09  (kernel ms, kernel B/s, ARM B/s, sum B/s, sum min, sum max, kernel alone, ARM alone)
+run 3: median 7.191422 ms, ARM 9.635540 ms, PASSED
+  concurrent: 8.733332,1.9211e+09,2.8688e+08,2.2079e+09,2.2038e+09,2.2094e+09,2.3329e+09,1.7412e+09  (kernel ms, kernel B/s, ARM B/s, sum B/s, sum min, sum max, kernel alone, ARM alone)
+run 4: median 7.191653 ms, ARM 8.227370 ms, PASSED
+  concurrent: 8.731600,1.9214e+09,2.8582e+08,2.2073e+09,2.2045e+09,2.2090e+09,2.3329e+09,2.0392e+09  (kernel ms, kernel B/s, ARM B/s, sum B/s, sum min, sum max, kernel alone, ARM alone)
+run 5: median 7.191664 ms, ARM 8.304800 ms, PASSED
+  concurrent: 8.733444,1.9210e+09,2.8611e+08,2.2072e+09,2.2050e+09,2.2083e+09,2.3329e+09,2.0202e+09  (kernel ms, kernel B/s, ARM B/s, sum B/s, sum min, sum max, kernel alone, ARM alone)
+point p8n1_rd_300: 5 of 5 passed; median 7.191579 ms (min 7.191138, max 7.191664); 2.332897e+09 B/s = 54.71% of peak, 48.60% of port; ARM median 8.227370 ms
+point p8n1_b8_300, clock 300 MHz, xclbin md5 c2d885c1a3541c2d043a190e1ce8d581, 5 runs, ARM 4 threads, concurrent 1, load 1.11
+run 1: median 7.054417 ms, ARM 8.719340 ms, PASSED
+  concurrent: 8.340868,2.0114e+09,3.9013e+08,2.4017e+09,2.3909e+09,2.4039e+09,2.3783e+09,1.9241e+09  (kernel ms, kernel B/s, ARM B/s, sum B/s, sum min, sum max, kernel alone, ARM alone)
+run 2: median 7.052062 ms, ARM 7.940000 ms, PASSED
+  concurrent: 8.341072,2.0114e+09,3.8965e+08,2.4016e+09,2.3934e+09,2.4044e+09,2.3791e+09,2.1130e+09  (kernel ms, kernel B/s, ARM B/s, sum B/s, sum min, sum max, kernel alone, ARM alone)
+run 3: median 7.052423 ms, ARM 8.018240 ms, PASSED
+  concurrent: 8.339709,2.0117e+09,3.9068e+08,2.4022e+09,2.3949e+09,2.4120e+09,2.3789e+09,2.0924e+09  (kernel ms, kernel B/s, ARM B/s, sum B/s, sum min, sum max, kernel alone, ARM alone)
+run 4: median 7.052524 ms, ARM 8.170030 ms, PASSED
+  concurrent: 8.339885,2.0117e+09,3.9039e+08,2.4021e+09,2.3988e+09,2.4053e+09,2.3789e+09,2.0535e+09  (kernel ms, kernel B/s, ARM B/s, sum B/s, sum min, sum max, kernel alone, ARM alone)
+run 5: median 7.052179 ms, ARM 8.015580 ms, PASSED
+  concurrent: 8.341731,2.0112e+09,3.8988e+08,2.4013e+09,2.3983e+09,2.4038e+09,2.3790e+09,2.0931e+09  (kernel ms, kernel B/s, ARM B/s, sum B/s, sum min, sum max, kernel alone, ARM alone)
+point p8n1_b8_300: 5 of 5 passed; median 7.052423 ms (min 7.052062, max 7.054417); 2.378929e+09 B/s = 55.79% of peak, 99.12% of port; ARM median 8.018240 ms
+point p8n1_b4_300, clock 300 MHz, xclbin md5 01725c7844cf8d24ff03561d6a458f52, 5 runs, ARM 4 threads, concurrent 1, load 1.66
+point p16n1_b16_300, clock 300 MHz, xclbin md5 493ebc40d8646783637259be50deeb78, 5 runs, ARM 4 threads, concurrent 0, load 1.16
+run 1: could not read fc_host output, see logs/p16n1_b16_300_20261201_224012_r1.log
+cannot open vectors/4096/W_int16.bin
+run 2: could not read fc_host output, see logs/p16n1_b16_300_20261201_224012_r2.log
+cannot open vectors/4096/W_int16.bin
+run 3: could not read fc_host output, see logs/p16n1_b16_300_20261201_224012_r3.log
+cannot open vectors/4096/W_int16.bin
+run 4: could not read fc_host output, see logs/p16n1_b16_300_20261201_224012_r4.log
+cannot open vectors/4096/W_int16.bin
+run 5: could not read fc_host output, see logs/p16n1_b16_300_20261201_224012_r5.log
+cannot open vectors/4096/W_int16.bin
+no passing run; nothing added to logs/results.csv
+point p16n1_b16_300, clock 300 MHz, xclbin md5 493ebc40d8646783637259be50deeb78, 5 runs, ARM 4 threads, concurrent 0, load 1.44
+run 1: median 13.876819 ms, ARM 14.849390 ms, PASSED
+run 2: median 13.875570 ms, ARM 14.921700 ms, PASSED
+run 3: median 13.874445 ms, ARM 14.908110 ms, PASSED
+run 4: median 13.875695 ms, ARM 14.750640 ms, PASSED
+run 5: median 13.875439 ms, ARM 14.639200 ms, PASSED
+point p16n1_b16_300: 5 of 5 passed; median 13.875570 ms (min 13.874445, max 13.876819); 2.418238e+09 B/s = 56.71% of peak, 50.38% of port; ARM median 14.849390 ms

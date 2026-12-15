@@ -1,0 +1,626 @@
+
+****** v++ v2023.2 (64-bit)
+  **** SW Build 4026344 on 2023-10-11-15:42:10
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+Running Dispatch Server on port: 35805
+INFO: [v++ 60-1548] Creating build summary session with primary output /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/krnl_fc.hlscompile_summary, at Wed Nov 18 23:24:53 2026
+INFO: [v++ 82-31] Launching vitis_hls: vitis_hls -nolog -run csynth -work_dir /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc -config /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg -cmdlineconfig /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/config.cmdline
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2023.2 (64-bit)
+  **** SW Build 4023990 on Oct 11 2023
+  **** IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+  **** SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /afs/ece.cmu.edu/class/ece643/software/xilinxVitis/Vitis_HLS/2023.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] Running '/afs/ece.cmu.edu/class/ece643/software/xilinxVitis/Vitis_HLS/2023.2/bin/unwrapped/lnx64.o/vitis_hls'
+INFO: [HLS 200-10] For user '<user>' on host 'ECE020.ece.local.cmu.edu' (Linux_x86_64 version 4.18.0-553.146.1.el8_10.x86_64) on Wed Nov 18 23:25:17 EST 2026
+INFO: [HLS 200-10] On os "Red Hat Enterprise Linux release 8.10 (Ootpa)"
+INFO: [HLS 200-10] In directory '/scratch/643_vitis_<user>/proj/krnl_fc_p8n2'
+INFO: [HLS 200-1909] Reading HLS ini file /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg
+INFO: [HLS 200-1909] Reading HLS ini file /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/config.cmdline
+INFO: [HLS 200-2005] Using work_dir /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc 
+INFO: [HLS 200-1510] Running: open_project /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc -diskless 
+INFO: [HLS 200-1510] Running: open_solution hls 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: apply_ini /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg 
+INFO: [HLS 200-1909] Reading HLS ini file /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg
+INFO: [HLS 200-1465] Applying ini 'syn.file=/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp' at /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg(7)
+INFO: [HLS 200-10] Adding design file '/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.cflags=-DPREC_BITS=8 -DNPORTS=2 -DPORT_BYTES=16' at /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying ini 'syn.top=krnl_fc' at /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg(9)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vitis' at /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_latency=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+INFO: [HLS 200-435] Setting 'open_solution -flow_target vitis' configuration: config_rtl -register_reset_num=3
+INFO: [HLS 200-1465] Applying ini 'part=xczu3eg-sbva484-1-i' at /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xczu3eg-sbva484-1-i'
+INFO: [HLS 200-1465] Applying ini 'clock=3.3ns' at /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg(10)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 3.3ns.
+INFO: [HLS 200-1465] Applying ini 'clock_uncertainty=27%' at /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg(11)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 0.891ns.
+INFO: [HLS 200-1465] Applying ini 'package.output.format=xo' at /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/hls_config.cfg(5)
+INFO: [HLS 200-1510] Running: apply_ini /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/config.cmdline 
+INFO: [HLS 200-1909] Reading HLS ini file /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/config.cmdline
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.1 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.28 seconds; current allocated memory: 275.844 MB.
+INFO: [HLS 200-10] Analyzing design file '/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 0.44 seconds. CPU system time: 0.8 seconds. Elapsed time: 10.82 seconds; current allocated memory: 278.199 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vitis' flow target.
+INFO: [HLS 200-1995] There were 613 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 855 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 657 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 661 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 661 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,594 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 768 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 774 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 854 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 874 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 874 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 864 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 864 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 864 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 906 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 968 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /scratch/643_vitis_<user>/proj/krnl_fc_p8n2/krnl_fc/hls/syn/report/csynth_design_size.rpt
+WARNING: [HLS 214-386] A depth specification is required for MAXI interface port 'w0' for cosimulation. (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:252:0)
+WARNING: [HLS 214-386] A depth specification is required for MAXI interface port 'x0' for cosimulation. (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:252:0)
+WARNING: [HLS 214-386] A depth specification is required for MAXI interface port 'y0' for cosimulation. (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:252:0)
+WARNING: [HLS 214-386] A depth specification is required for MAXI interface port 'w1' for cosimulation. (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:252:0)
+WARNING: [HLS 214-386] A depth specification is required for MAXI interface port 'x1' for cosimulation. (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:252:0)
+WARNING: [HLS 214-386] A depth specification is required for MAXI interface port 'y1' for cosimulation. (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:252:0)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_176_1' is marked as complete unroll implied by the pipeline pragma (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:176:31)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_176_1' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:176:31) in function 'fc_compute' completely with a factor of 16 (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:89:0)
+INFO: [HLS 214-178] Inlining function 'fc_rows_per_port(int)' into 'fc_rows_of_port(int, int)' (/scratch/643_vitis_<user>/project/hw/fc_params.h:87:0)
+INFO: [HLS 214-178] Inlining function 'fc_rows_of_port(int, int)' into 'fc_load(beat_t const*, signed char const*, hls::stream<signed char, 0>&, hls::stream<beat_t, 0>&, int, int, int)' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:67:0)
+INFO: [HLS 214-178] Inlining function 'fc_rows_of_port(int, int)' into 'fc_compute(hls::stream<signed char, 0>&, hls::stream<beat_t, 0>&, hls::stream<long, 0>&, int, int, int)' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:89:0)
+INFO: [HLS 214-178] Inlining function 'fc_rows_of_port(int, int)' into 'fc_store(hls::stream<long, 0>&, long*, int, int, int)' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:222:0)
+INFO: [HLS 214-248] Applying array_partition to 'xl': Cyclic partitioning with factor 16 on dimension 1. (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:96:9)
+INFO: [HLS 214-241] Aggregating fifo (hls::stream) variable 'ws' with compact=bit mode in 128-bits (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:240:22)
+INFO: [HLS 214-241] Aggregating maxi variable 'w1' with compact=none mode in 128-bits (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:252:0)
+INFO: [HLS 214-241] Aggregating maxi variable 'w0' with compact=none mode in 128-bits (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:252:0)
+INFO: [HLS 214-115] Multiple burst reads of variable length and bit width 128 in loop 'load_beats'(/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:80:9) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:80:9)
+INFO: [HLS 214-115] Multiple burst reads of variable length and bit width 128 in loop 'load_beats'(/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:80:9) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:80:9)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 3.76 seconds. CPU system time: 0.91 seconds. Elapsed time: 14.41 seconds; current allocated memory: 280.684 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 280.684 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.06 seconds. CPU system time: 0.02 seconds. Elapsed time: 1.02 seconds; current allocated memory: 281.910 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.16 seconds; current allocated memory: 283.227 MB.
+INFO: [XFORM 203-712] Applying dataflow to function 'fc_engine' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:237:1), detected/extracted 4 process function(s): 
+	 'entry_proc1'
+	 'fc_load'
+	 'fc_compute.1'
+	 'fc_store'.
+INFO: [XFORM 203-712] Applying dataflow to function 'fc_engine.2' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:238:1), detected/extracted 4 process function(s): 
+	 'entry_proc'
+	 'fc_load.3'
+	 'fc_compute'
+	 'fc_store.4'.
+INFO: [XFORM 203-712] Applying dataflow to function 'krnl_fc' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:252:1), detected/extracted 2 process function(s): 
+	 'fc_engine'
+	 'fc_engine.2'.
+INFO: [XFORM 203-11] Balancing expressions in function 'fc_compute.1' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:86:9)...12 expression(s) balanced.
+INFO: [XFORM 203-11] Balancing expressions in function 'fc_compute' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:86:9)...12 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.36 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.53 seconds; current allocated memory: 308.109 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'load_iters'(/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:78:5) and 'load_beats'(/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:80:9) in function 'fc_load.3' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'load_iters'(/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:78:5) and 'load_beats'(/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:80:9) in function 'fc_load' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'store_iters' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:225:5) in function 'fc_store.4'.
+WARNING: [HLS 200-960] Cannot flatten loop 'store_iters' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:225:5) in function 'fc_store' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-960.html
+INFO: [XFORM 203-541] Flattening a loop nest 'load_iters' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:78:5) in function 'fc_load.3'.
+INFO: [XFORM 203-541] Flattening a loop nest 'load_iters' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:78:5) in function 'fc_load'.
+INFO: [XFORM 203-541] Flattening a loop nest 'compute_iters' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:106:5) in function 'fc_compute.1'.
+INFO: [XFORM 203-541] Flattening a loop nest 'compute_iters' (/scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:106:5) in function 'fc_compute'.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.33 seconds. CPU system time: 0.05 seconds. Elapsed time: 0.61 seconds; current allocated memory: 495.359 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'krnl_fc' ...
+WARNING: [SYN 201-103] Legalizing function name 'fc_compute.1_Pipeline_keep_x' to 'fc_compute_1_Pipeline_keep_x'.
+WARNING: [SYN 201-103] Legalizing function name 'fc_compute.1_Pipeline_compute_iters_compute_beats' to 'fc_compute_1_Pipeline_compute_iters_compute_beats'.
+WARNING: [SYN 201-103] Legalizing function name 'fc_compute.1' to 'fc_compute_1'.
+WARNING: [SYN 201-103] Legalizing function name 'fc_load.3_Pipeline_load_x' to 'fc_load_3_Pipeline_load_x'.
+WARNING: [SYN 201-103] Legalizing function name 'fc_load.3_Pipeline_load_iters_load_beats' to 'fc_load_3_Pipeline_load_iters_load_beats'.
+WARNING: [SYN 201-103] Legalizing function name 'fc_load.3' to 'fc_load_3'.
+WARNING: [SYN 201-103] Legalizing function name 'fc_store.4_Pipeline_store_iters_store_rows' to 'fc_store_4_Pipeline_store_iters_store_rows'.
+WARNING: [SYN 201-103] Legalizing function name 'fc_store.4' to 'fc_store_4'.
+WARNING: [SYN 201-103] Legalizing function name 'fc_engine.2' to 'fc_engine_2'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'entry_proc1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0.07 seconds. Elapsed time: 0.68 seconds; current allocated memory: 495.961 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.07 seconds; current allocated memory: 496.027 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_load_Pipeline_load_x' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'load_x'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'load_x'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 497.211 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 497.211 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_load_Pipeline_load_iters_load_beats' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'load_iters_load_beats'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'load_iters_load_beats'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.12 seconds; current allocated memory: 497.984 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 497.984 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_load' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 498.730 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 498.730 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_compute_1_Pipeline_keep_x' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'keep_x'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'keep_x'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 499.777 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 499.777 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_compute_1_Pipeline_compute_iters_compute_beats' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=s) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_11) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_10) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_9) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_7) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_6) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_4) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_2) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_1) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'compute_iters_compute_beats'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 16, loop 'compute_iters_compute_beats'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.19 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.27 seconds; current allocated memory: 501.438 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 501.438 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_compute_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 501.438 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 501.438 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_store_Pipeline_store_rows' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'store_rows'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 72, loop 'store_rows'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 502.309 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 502.309 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_store' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 502.973 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 502.973 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_engine' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+WARNING: [HLS 200-1020] Increasing the depth of FIFO start_for_fc_store_U0 (from entry_proc1_U0 to fc_store_U0) to 3 to improve performance and/or avoid deadlocks.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 502.973 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 502.973 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'entry_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 502.973 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 502.973 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_load_3_Pipeline_load_x' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'load_x'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'load_x'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 503.938 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.06 seconds; current allocated memory: 503.938 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_load_3_Pipeline_load_iters_load_beats' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'load_iters_load_beats'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 75, loop 'load_iters_load_beats'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 504.613 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 504.613 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_load_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 505.488 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 505.488 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_compute_Pipeline_keep_x' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'keep_x'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'keep_x'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 506.391 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 506.391 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_compute_Pipeline_compute_iters_compute_beats' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=s) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_11) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_10) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_9) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_7) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_6) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_4) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_2) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179_1) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln179) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'compute_iters_compute_beats'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 16, loop 'compute_iters_compute_beats'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.18 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.3 seconds; current allocated memory: 507.871 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 507.871 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_compute' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 508.430 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 508.430 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_store_4_Pipeline_store_iters_store_rows' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'store_iters_store_rows'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 72, loop 'store_iters_store_rows'
+WARNING: [HLS 200-871] Estimated clock period (3.378 ns) exceeds the target (target clock period: 3.300 ns, clock uncertainty: 0.891 ns, effective delay budget: 2.409 ns).
+Resolution: For help on HLS 200-871 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'fc_store_4_Pipeline_store_iters_store_rows' consists of the following:
+	'load' operation 31 bit ('r_load', /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:227) on local variable 'r', /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:227 [22]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln227', /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:227) [24]  (1.203 ns)
+	'select' operation 31 bit ('select_ln225', /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:225) [26]  (0.495 ns)
+	'add' operation 31 bit ('add_ln227', /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:227) [45]  (1.191 ns)
+	'store' operation 0 bit ('r_write_ln227', /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:227) of variable 'add_ln227', /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:227 on local variable 'r', /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:227 [47]  (0.489 ns)
+
+Resolution: For help on HLS 200-1016 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 509.164 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 509.164 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_store_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 509.781 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 509.781 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'fc_engine_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+WARNING: [HLS 200-1020] Increasing the depth of FIFO start_for_fc_store_4_U0 (from entry_proc_U0 to fc_store_4_U0) to 3 to improve performance and/or avoid deadlocks.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 509.781 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 509.781 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'krnl_fc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 510.020 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 510.281 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'entry_proc1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'entry_proc1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 510.371 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_load_Pipeline_load_x' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'fc_load_Pipeline_load_x' pipeline 'load_x' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_load_Pipeline_load_x'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 512.105 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_load_Pipeline_load_iters_load_beats' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'fc_load_Pipeline_load_iters_load_beats' pipeline 'load_iters_load_beats' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_load_Pipeline_load_iters_load_beats'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.2 seconds; current allocated memory: 514.836 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_load' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_31ns_29s_32_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_32ns_32ns_64_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_load'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.13 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.36 seconds; current allocated memory: 517.312 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_compute_1_Pipeline_keep_x' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'fc_compute_1_Pipeline_keep_x' pipeline 'keep_x' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_compute_1_Pipeline_keep_x'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 518.859 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_compute_1_Pipeline_compute_iters_compute_beats' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'fc_compute_1_Pipeline_compute_iters_compute_beats' pipeline 'compute_iters_compute_beats' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_16s_17_4_1': 5 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_17s_17_4_1': 3 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_17s_18_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_18s_19_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_19s_20_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8s_8s_16_1_1': 5 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_compute_1_Pipeline_compute_iters_compute_beats'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.45 seconds; current allocated memory: 521.914 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_compute_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_31ns_29s_32_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_32ns_32ns_64_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_compute_1'.
+INFO: [RTMG 210-278] Implementing memory 'krnl_fc_fc_compute_1_xl_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.27 seconds; current allocated memory: 526.574 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_store_Pipeline_store_rows' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'fc_store_Pipeline_store_rows' pipeline 'store_rows' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_store_Pipeline_store_rows'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.13 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 529.309 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_store' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_store'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.16 seconds; current allocated memory: 531.203 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_engine' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_engine'.
+INFO: [RTMG 210-285] Implementing FIFO 'y_c_U(krnl_fc_fifo_w64_d4_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'xs_U(krnl_fc_fifo_w8_d64_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'ws_U(krnl_fc_fifo_w128_d64_A)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'n_c9_U(krnl_fc_fifo_w32_d2_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'n_iter_c10_U(krnl_fc_fifo_w32_d2_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'ys_U(krnl_fc_fifo_w64_d16_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'n_c_U(krnl_fc_fifo_w32_d2_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'n_iter_c_U(krnl_fc_fifo_w32_d2_S)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_fc_store_U0_U(krnl_fc_start_for_fc_store_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_fc_compute_1_U0_U(krnl_fc_start_for_fc_compute_1_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.45 seconds; current allocated memory: 533.258 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'entry_proc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'entry_proc'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.11 seconds; current allocated memory: 534.086 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_load_3_Pipeline_load_x' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'fc_load_3_Pipeline_load_x' pipeline 'load_x' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_load_3_Pipeline_load_x'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 535.734 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_load_3_Pipeline_load_iters_load_beats' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'fc_load_3_Pipeline_load_iters_load_beats' pipeline 'load_iters_load_beats' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_load_3_Pipeline_load_iters_load_beats'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.19 seconds; current allocated memory: 538.590 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_load_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32ns_32ns_64_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_29s_32_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_load_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 540.988 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_compute_Pipeline_keep_x' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'fc_compute_Pipeline_keep_x' pipeline 'keep_x' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_compute_Pipeline_keep_x'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.18 seconds; current allocated memory: 542.613 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_compute_Pipeline_compute_iters_compute_beats' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'fc_compute_Pipeline_compute_iters_compute_beats' pipeline 'compute_iters_compute_beats' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_16s_17_4_1': 5 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_17s_17_4_1': 3 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_17s_18_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_18s_19_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_19s_20_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8s_8s_16_1_1': 5 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_compute_Pipeline_compute_iters_compute_beats'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.21 seconds; current allocated memory: 545.637 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_compute' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32ns_32ns_64_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_32s_29s_32_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_compute'.
+INFO: [RTMG 210-278] Implementing memory 'krnl_fc_fc_compute_xl_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.18 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.23 seconds; current allocated memory: 550.348 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_store_4_Pipeline_store_iters_store_rows' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'fc_store_4_Pipeline_store_iters_store_rows' pipeline 'store_iters_store_rows' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_store_4_Pipeline_store_iters_store_rows'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 553.094 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_store_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mul_32ns_32ns_64_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_store_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.19 seconds; current allocated memory: 555.238 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'fc_engine_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] RTL name 'fifo_w64_d4_S' is changed to 'fifo_w64_d4_S_x' due to conflict.
+WARNING: [RTGEN 206-101] RTL name 'fifo_w8_d64_S' is changed to 'fifo_w8_d64_S_x' due to conflict.
+WARNING: [RTGEN 206-101] RTL name 'fifo_w128_d64_A' is changed to 'fifo_w128_d64_A_x' due to conflict.
+WARNING: [RTGEN 206-101] RTL name 'fifo_w32_d2_S' is changed to 'fifo_w32_d2_S_x' due to conflict.
+WARNING: [RTGEN 206-101] RTL name 'fifo_w64_d16_S' is changed to 'fifo_w64_d16_S_x' due to conflict.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'fc_engine_2'.
+INFO: [RTMG 210-285] Implementing FIFO 'y_c_U(krnl_fc_fifo_w64_d4_S_x)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'xs_U(krnl_fc_fifo_w8_d64_S_x)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'ws_U(krnl_fc_fifo_w128_d64_A_x)' using Vivado Default RAMs.
+INFO: [RTMG 210-285] Implementing FIFO 'n_c9_U(krnl_fc_fifo_w32_d2_S_x)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'n_iter_c10_U(krnl_fc_fifo_w32_d2_S_x)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'ys_U(krnl_fc_fifo_w64_d16_S_x)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'n_c_U(krnl_fc_fifo_w32_d2_S_x)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'n_iter_c_U(krnl_fc_fifo_w32_d2_S_x)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_fc_store_4_U0_U(krnl_fc_start_for_fc_store_4_U0)' using Shift Registers.
+INFO: [RTMG 210-285] Implementing FIFO 'start_for_fc_compute_U0_U(krnl_fc_start_for_fc_compute_U0)' using Shift Registers.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.31 seconds; current allocated memory: 557.188 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'krnl_fc' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'krnl_fc/gmem0' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'krnl_fc/gmem1' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'krnl_fc/w0' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'krnl_fc/x0' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'krnl_fc/y0' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'krnl_fc/w1' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'krnl_fc/x1' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'krnl_fc/y1' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'krnl_fc/n' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'krnl_fc/n_iter' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'krnl_fc' to 's_axilite & ap_ctrl_chain'.
+INFO: [RTGEN 206-100] Bundling port 'w0', 'x0', 'y0', 'w1', 'x1', 'y1', 'n', 'n_iter' and 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'krnl_fc'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.46 seconds; current allocated memory: 558.980 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.84 seconds. CPU system time: 0.11 seconds. Elapsed time: 1.41 seconds; current allocated memory: 561.738 MB.
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1.8 seconds. CPU system time: 0.07 seconds. Elapsed time: 1.95 seconds; current allocated memory: 576.023 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for krnl_fc.
+INFO: [VLOG 209-307] Generating Verilog RTL for krnl_fc.
+INFO: [HLS 200-789] **** Estimated Fmax: 296.01 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 13.04 seconds. CPU system time: 2.65 seconds. Elapsed time: 40.58 seconds; current allocated memory: 300.215 MB.
+INFO: [HLS 200-1510] Running: close_project 
+INFO: [HLS 200-112] Total CPU user time: 15.75 seconds. Total CPU system time: 4.3 seconds. Total elapsed time: 80.47 seconds; peak allocated memory: 576.059 MB.
+INFO: [Common 17-206] Exiting vitis_hls at Wed Nov 18 23:26:25 2026...
+INFO: [v++ 60-791] Total elapsed time: 0h 1m 36s

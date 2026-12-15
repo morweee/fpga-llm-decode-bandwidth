@@ -1,0 +1,253 @@
+
+
+================================================================
+== Synthesis Summary Report of 'krnl_fc'
+================================================================
++ General Information: 
+    * Date:           Tue Dec  1 15:12:57 2026
+    * Version:        2023.2 (Build 4023990 on Oct 11 2023)
+    * Project:        krnl_fc
+    * Solution:       hls (Vitis Kernel Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu3eg-sbva484-1-i
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+------------+-----------+-----+
+    |                        Modules                       | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |         |         |            |           |     |
+    |                        & Loops                       | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|  BRAM   |   DSP   |     FF     |    LUT    | URAM|
+    +------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+------------+-----------+-----+
+    |+ krnl_fc*                                            |     -|  0.00|        -|          -|         -|        -|     -|  dataflow|  16 (3%)|  18 (5%)|   5376 (3%)|  5509 (7%)|    -|
+    | + fc_engine*                                         |     -|  0.00|        -|          -|         -|        -|     -|  dataflow|   8 (1%)|  18 (5%)|   4163 (2%)|  4071 (5%)|    -|
+    |  + fc_load                                           |     -|  0.00|        -|          -|         -|        -|     -|        no|        -|   7 (1%)|   1538 (1%)|  1360 (1%)|    -|
+    |   + fc_load_Pipeline_load_x                          |     -|  0.00|     4171|  1.376e+04|         -|     4171|     -|        no|        -|        -|   380 (~0%)|  428 (~0%)|    -|
+    |    o load_x                                          |     -|  2.41|     4169|  1.376e+04|        75|        1|  4096|       yes|        -|        -|           -|          -|    -|
+    |   + fc_load_Pipeline_load_iters_load_beats           |     -|  0.00|        -|          -|         -|        -|     -|        no|        -|        -|   470 (~0%)|  381 (~0%)|    -|
+    |    o load_iters_load_beats                           |     -|  2.41|        -|          -|        74|        1|     -|       yes|        -|        -|           -|          -|    -|
+    |  + fc_compute                                        |     -|  0.00|        -|          -|         -|        -|     -|        no|  4 (~0%)|  11 (3%)|  1374 (~0%)|  1224 (1%)|    -|
+    |   + fc_compute_Pipeline_keep_x                       |     -|  0.23|     4099|  1.353e+04|         -|     4099|     -|        no|        -|        -|    68 (~0%)|  126 (~0%)|    -|
+    |    o keep_x                                          |     -|  2.41|     4097|  1.352e+04|         3|        1|  4096|       yes|        -|        -|           -|          -|    -|
+    |   + fc_compute_Pipeline_compute_iters_compute_beats  |     -|  0.06|        -|          -|         -|        -|     -|        no|        -|   4 (1%)|   613 (~0%)|  609 (~0%)|    -|
+    |    o compute_iters_compute_beats                     |     -|  2.41|        -|          -|        11|        1|     -|       yes|        -|        -|           -|          -|    -|
+    |  + entry_proc                                        |     -|  1.21|        0|      0.000|         -|        0|     -|        no|        -|        -|     3 (~0%)|   29 (~0%)|    -|
+    |  + fc_store                                          |     -|  0.00|        -|          -|         -|        -|     -|        no|        -|        -|   398 (~0%)|   859 (1%)|    -|
+    |   o store_iters                                      |     -|  2.41|        -|          -|      4171|        -|     -|        no|        -|        -|           -|          -|    -|
+    |    + fc_store_Pipeline_store_rows                    |     -|  0.00|     4099|  1.353e+04|         -|     4099|     -|        no|        -|        -|    85 (~0%)|  106 (~0%)|    -|
+    |     o store_rows                                     |     -|  2.41|     4097|  1.352e+04|         3|        1|  4096|       yes|        -|        -|           -|          -|    -|
+    +------------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+------------+-----------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | 64 -> 64   | 64            | 64      | slave  | 0        | 512       | 64           | 16           | 16          | 16          | BRAM=8            |
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 7             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                                         |
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 4=AP_CONTINUE 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                                           |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                                      |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                                      |
+| s_axi_control | w0_1     | 0x10   | 32    | W      | Data signal of w0                |                                                                                    |
+| s_axi_control | w0_2     | 0x14   | 32    | W      | Data signal of w0                |                                                                                    |
+| s_axi_control | x0_1     | 0x1c   | 32    | W      | Data signal of x0                |                                                                                    |
+| s_axi_control | x0_2     | 0x20   | 32    | W      | Data signal of x0                |                                                                                    |
+| s_axi_control | y0_1     | 0x28   | 32    | W      | Data signal of y0                |                                                                                    |
+| s_axi_control | y0_2     | 0x2c   | 32    | W      | Data signal of y0                |                                                                                    |
+| s_axi_control | n        | 0x34   | 32    | W      | Data signal of n                 |                                                                                    |
+| s_axi_control | n_iter   | 0x3c   | 32    | W      | Data signal of n_iter            |                                                                                    |
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+---------------+-----------+
+| Interface | Type          | Ports     |
++-----------+---------------+-----------+
+| ap_clk    | clock         | ap_clk    |
+| ap_rst_n  | reset         | ap_rst_n  |
+| interrupt | interrupt     | interrupt |
+| ap_ctrl   | ap_ctrl_chain |           |
++-----------+---------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+---------------------+
+| Argument | Direction | Datatype            |
++----------+-----------+---------------------+
+| w0       | inout     | beat_t const *      |
+| x0       | inout     | signed char const * |
+| y0       | inout     | long int*           |
+| n        | in        | int                 |
+| n_iter   | in        | int                 |
++----------+-----------+---------------------+
+
+* SW-to-HW Mapping
++----------+---------------+-----------+----------+----------------------------------+
+| Argument | HW Interface  | HW Type   | HW Usage | HW Info                          |
++----------+---------------+-----------+----------+----------------------------------+
+| w0       | m_axi_gmem0   | interface |          |                                  |
+| w0       | s_axi_control | register  | offset   | name=w0_1 offset=0x10 range=32   |
+| w0       | s_axi_control | register  | offset   | name=w0_2 offset=0x14 range=32   |
+| x0       | m_axi_gmem0   | interface |          |                                  |
+| x0       | s_axi_control | register  | offset   | name=x0_1 offset=0x1c range=32   |
+| x0       | s_axi_control | register  | offset   | name=x0_2 offset=0x20 range=32   |
+| y0       | m_axi_gmem0   | interface |          |                                  |
+| y0       | s_axi_control | register  | offset   | name=y0_1 offset=0x28 range=32   |
+| y0       | s_axi_control | register  | offset   | name=y0_2 offset=0x2c range=32   |
+| n        | s_axi_control | register  |          | name=n offset=0x34 range=32      |
+| n_iter   | s_axi_control | register  |          | name=n_iter offset=0x3c range=32 |
++----------+---------------+-----------+----------+----------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+----------+-------+------------+--------------------------------------------------------+
+| HW Interface | Direction | Length   | Width | Loop       | Loop Location                                          |
++--------------+-----------+----------+-------+------------+--------------------------------------------------------+
+| m_axi_gmem0  | read      | variable | 64    | load_beats | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:100:9 |
+| m_axi_gmem0  | write     | variable | 64    | store_rows | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:240:9 |
++--------------+-----------+----------+-------+------------+--------------------------------------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+---------------------------------------------------------+-----------+--------------+----------+-------------+--------------------------------------------------------+------------+------------------------------------------------+
+| HW Interface | Variable | Access Location                                         | Direction | Burst Status | Length   | Loop        | Loop Location                                          | Resolution | Problem                                        |
++--------------+----------+---------------------------------------------------------+-----------+--------------+----------+-------------+--------------------------------------------------------+------------+------------------------------------------------+
+| m_axi_gmem0  | x        | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:81:5   | read      | Widen Fail   |          | load_x      | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:78:5  | 214-234    | Sequential access length is not divisible by 2 |
+| m_axi_gmem0  | x        | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:81:5   | read      | Inferred     | variable | load_x      | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:78:5  |            |                                                |
+| m_axi_gmem0  | w        | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:103:5  | read      | Widen Fail   |          | load_beats  | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:100:9 | 214-234    | Sequential access length is not divisible by 2 |
+| m_axi_gmem0  | w        | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:103:5  | read      | Fail         |          | load_iters  | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:84:5  | 214-229    | Could not analyze pattern                      |
+| m_axi_gmem0  | w        | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:103:5  | read      | Inferred     | variable | load_beats  | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:100:9 |            |                                                |
+| m_axi_gmem0  | y        | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:268:29 | write     | Widen Fail   |          | store_rows  | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:240:9 | 214-234    | Sequential access length is not divisible by 2 |
+| m_axi_gmem0  | y        | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:268:29 | write     | Fail         |          | store_iters | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:238:5 | 214-229    | Could not analyze pattern                      |
+| m_axi_gmem0  | y        | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:268:29 | write     | Inferred     | variable | store_rows  | /scratch/643_vitis_<user>/project/hw/krnl_fc.cpp:240:9 |            |                                                |
++--------------+----------+---------------------------------------------------------+-----------+--------------+----------+-------------+--------------------------------------------------------+------------+------------------------------------------------+
+
+    * Resolution URL: docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++------------------------------------------------------+-----+--------+---------------+-----+-----------+---------+
+| Name                                                 | DSP | Pragma | Variable      | Op  | Impl      | Latency |
++------------------------------------------------------+-----+--------+---------------+-----+-----------+---------+
+| + krnl_fc                                            | 18  |        |               |     |           |         |
+|  + fc_engine                                         | 18  |        |               |     |           |         |
+|   + fc_load                                          | 7   |        |               |     |           |         |
+|     sub_ln74_fu_181_p2                               |     |        | sub_ln74      | sub | fabric    | 0       |
+|     sub_ln74_1_fu_201_p2                             |     |        | sub_ln74_1    | sub | fabric    | 0       |
+|     mul_31ns_30s_32_5_1_U13                          | 3   |        | beats_per_inf | mul | auto      | 4       |
+|     mul_32ns_32ns_64_5_1_U14                         | 4   |        | bound         | mul | auto      | 4       |
+|    + fc_load_Pipeline_load_x                         | 0   |        |               |     |           |         |
+|      add_ln78_fu_117_p2                              |     |        | add_ln78      | add | fabric    | 0       |
+|      add_ln81_fu_127_p2                              |     |        | add_ln81      | add | fabric    | 0       |
+|    + fc_load_Pipeline_load_iters_load_beats          | 0   |        |               |     |           |         |
+|      add_ln84_fu_153_p2                              |     |        | add_ln84      | add | fabric    | 0       |
+|      add_ln100_fu_176_p2                             |     |        | add_ln100     | add | fabric    | 0       |
+|   + fc_compute                                       | 11  |        |               |     |           |         |
+|     sub_ln112_fu_181_p2                              |     |        | sub_ln112     | sub | fabric    | 0       |
+|     sub_ln112_1_fu_201_p2                            |     |        | sub_ln112_1   | sub | fabric    | 0       |
+|     mul_31ns_30s_32_5_1_U49                          | 3   |        | beats_per_inf | mul | auto      | 4       |
+|     last_b_fu_237_p2                                 |     |        | last_b        | add | fabric    | 0       |
+|     mul_32ns_32ns_64_5_1_U50                         | 4   |        | mul_ln127     | mul | auto      | 4       |
+|    + fc_compute_Pipeline_keep_x                      | 0   |        |               |     |           |         |
+|      add_ln120_fu_142_p2                             |     |        | add_ln120     | add | fabric    | 0       |
+|    + fc_compute_Pipeline_compute_iters_compute_beats | 4   |        |               |     |           |         |
+|      add_ln127_fu_198_p2                             |     |        | add_ln127     | add | fabric    | 0       |
+|      mac_muladd_16s_8s_25s_26_4_1_U35                | 1   |        | mul_ln176     | mul | dsp_slice | 3       |
+|      mac_muladd_16s_8s_25s_25_4_1_U34                | 1   |        | mul_ln176_1   | mul | dsp_slice | 3       |
+|      mac_muladd_16s_8s_24s_25_4_1_U33                | 1   |        | mul_ln176_2   | mul | dsp_slice | 3       |
+|      mul_16s_8s_24_2_1_U32                           | 1   |        | mul_ln176_3   | mul | auto      | 1       |
+|      mac_muladd_16s_8s_24s_25_4_1_U33                | 1   |        | add_ln176     | add | dsp_slice | 3       |
+|      mac_muladd_16s_8s_25s_25_4_1_U34                | 1   |        | add_ln176_1   | add | dsp_slice | 3       |
+|      mac_muladd_16s_8s_25s_26_4_1_U35                | 1   |        | s             | add | dsp_slice | 3       |
+|      acc_1_fu_357_p2                                 |     |        | acc_1         | add | fabric    | 0       |
+|      add_ln226_fu_253_p2                             |     |        | add_ln226     | add | fabric    | 0       |
+|      add_ln147_fu_209_p2                             |     |        | add_ln147     | add | fabric    | 0       |
+|   + fc_store                                         | 0   |        |               |     |           |         |
+|     add_ln238_fu_163_p2                              |     |        | add_ln238     | add | fabric    | 0       |
+|    + fc_store_Pipeline_store_rows                    | 0   |        |               |     |           |         |
+|      add_ln240_fu_106_p2                             |     |        | add_ln240     | add | fabric    | 0       |
++------------------------------------------------------+-----+--------+---------------+-----+-----------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------+--------------+-------------+------+------+--------+------------+--------+---------+------------------+
+| Name              | Usage        | Type        | BRAM | URAM | Pragma | Variable   | Impl   | Latency | Bitwidth, Depth, |
+|                   |              |             |      |      |        |            |        |         | Banks            |
++-------------------+--------------+-------------+------+------+--------+------------+--------+---------+------------------+
+| + krnl_fc         |              |             | 16   | 0    |        |            |        |         |                  |
+|   control_s_axi_U | interface    | s_axilite   |      |      |        |            |        |         |                  |
+|   gmem0_m_axi_U   | interface    | m_axi       | 8    |      |        |            |        |         |                  |
+|  + fc_engine      |              |             | 8    | 0    |        |            |        |         |                  |
+|    y_c_U          | fifo channel | scalar prop |      |      |        | y_c        | srl    | 0       | 64, 4, 1         |
+|    xs_U           | fifo channel | stream      |      |      |        | xs         | srl    | 0       | 8, 64, 1         |
+|    ws_U           | fifo channel | stream      | 4    |      |        | ws         | memory | 0       | 64, 64, 1        |
+|    n_c9_U         | fifo channel | scalar prop |      |      |        | n_c9       | srl    | 0       | 32, 2, 1         |
+|    n_iter_c10_U   | fifo channel | scalar prop |      |      |        | n_iter_c10 | srl    | 0       | 32, 2, 1         |
+|    ys_U           | fifo channel | stream      |      |      |        | ys         | srl    | 0       | 64, 16, 1        |
+|    n_c_U          | fifo channel | scalar prop |      |      |        | n_c        | srl    | 0       | 32, 2, 1         |
+|    n_iter_c_U     | fifo channel | scalar prop |      |      |        | n_iter_c   | srl    | 0       | 32, 2, 1         |
+|   + fc_compute    |              |             | 4    | 0    |        |            |        |         |                  |
+|     xl_U          | ram_1p array |             | 1    |      |        | xl         | auto   | 1       | 8, 1024, 1       |
+|     xl_1_U        | ram_1p array |             | 1    |      |        | xl_1       | auto   | 1       | 8, 1024, 1       |
+|     xl_2_U        | ram_1p array |             | 1    |      |        | xl_2       | auto   | 1       | 8, 1024, 1       |
+|     xl_3_U        | ram_1p array |             | 1    |      |        | xl_3       | auto   | 1       | 8, 1024, 1       |
++-------------------+--------------+-------------+------+------+--------+------------+--------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+-------------------------------------------------------------------------------------+---------------------------------------------------+
+| Type            | Options                                                                             | Location                                          |
++-----------------+-------------------------------------------------------------------------------------+---------------------------------------------------+
+| loop_tripcount  | min = 4096 max = 4096                                                               | ../../../project/hw/krnl_fc.cpp:79 in fc_load     |
+| pipeline        | II = 1                                                                              | ../../../project/hw/krnl_fc.cpp:80 in fc_load     |
+| loop_tripcount  | min = 133120 max = 4194304                                                          | ../../../project/hw/krnl_fc.cpp:101 in fc_load    |
+| pipeline        | II = 1                                                                              | ../../../project/hw/krnl_fc.cpp:102 in fc_load    |
+| array_partition | variable = xl cyclic factor = ((8 / 4) * 2)                                         | ../../../project/hw/krnl_fc.cpp:118 in fc_compute |
+| loop_tripcount  | min = 4096 max = 4096                                                               | ../../../project/hw/krnl_fc.cpp:121 in fc_compute |
+| pipeline        | II = 1                                                                              | ../../../project/hw/krnl_fc.cpp:122 in fc_compute |
+| loop_tripcount  | min = 133120 max = 4194304                                                          | ../../../project/hw/krnl_fc.cpp:148 in fc_compute |
+| pipeline        | II = 1                                                                              | ../../../project/hw/krnl_fc.cpp:149 in fc_compute |
+| unroll          |                                                                                     | ../../../project/hw/krnl_fc.cpp:174 in fc_compute |
+| loop_tripcount  | min = 1024 max = 4096                                                               | ../../../project/hw/krnl_fc.cpp:241 in fc_store   |
+| pipeline        | II = 1                                                                              | ../../../project/hw/krnl_fc.cpp:245 in fc_store   |
+| loop_flatten    | off                                                                                 | ../../../project/hw/krnl_fc.cpp:250 in fc_store   |
+| dataflow        |                                                                                     | ../../../project/hw/krnl_fc.cpp:276 in fc_engine  |
+| stream          | variable = xs depth = 64                                                            | ../../../project/hw/krnl_fc.cpp:278 in fc_engine  |
+| stream          | variable = ws depth = 64                                                            | ../../../project/hw/krnl_fc.cpp:280 in fc_engine  |
+| stream          | variable = ys depth = 16                                                            | ../../../project/hw/krnl_fc.cpp:282 in fc_engine  |
+| interface       | m_axi port = w0 bundle = gmem0 max_read_burst_length = 64 num_read_outstanding = 16 | ../../../project/hw/krnl_fc.cpp:300 in krnl_fc    |
+| interface       | m_axi port = x0 bundle = gmem0                                                      | ../../../project/hw/krnl_fc.cpp:301 in krnl_fc    |
+| interface       | m_axi port = y0 bundle = gmem0                                                      | ../../../project/hw/krnl_fc.cpp:305 in krnl_fc    |
+| dataflow        |                                                                                     | ../../../project/hw/krnl_fc.cpp:335 in krnl_fc    |
++-----------------+-------------------------------------------------------------------------------------+---------------------------------------------------+
+
+

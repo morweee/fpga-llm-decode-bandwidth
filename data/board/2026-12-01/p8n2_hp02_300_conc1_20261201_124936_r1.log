@@ -1,0 +1,13 @@
+INFO: int8, NPORTS=2, PORT_BYTES=16, LANES=16, n=4096, weight stream 16777216 bytes
+
+krnl_fc int8 NPORTS=2 PORT_BYTES=16  n=4096  n_iter=100  n_calls=20
+latency per inference   median 7.208999 ms  (min 7.200657, max 7.217423)
+single-inference call   7.559800 ms  (includes launch cost)
+weight bytes per inf    16777216
+achieved bandwidth      2.3273e+09 bytes/s  (54.58% of 4.264e9 LPDDR4 peak, 48.48% of 2 x 2.4e+09 port limit)
+ARM baseline (1 thr)    27.759640 ms per inference, same packed data
+concurrent (1 ARM thr)  kernel median 7.241795 ms/inf (2.3167e+09 B/s), ARM 7.5990e+06 B/s, kernel + ARM 2.3243e+09 B/s
+concurrent range        kernel 7.236391 to 7.249403 ms/inf, sum 2.3219e+09 to 2.3260e+09 B/s
+alone for comparison    kernel 2.3273e+09 B/s, ARM (1 thr) 6.0437e+08 B/s
+check vs C++ reference  0 mismatches; rel L2 error vs fp64 truth 7.181e-02
+TEST PASSED

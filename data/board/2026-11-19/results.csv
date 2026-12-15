@@ -1,0 +1,3 @@
+timestamp,label,prec,nports,port_bytes,clock_mhz,xclbin_md5,runs,passed,median_ms,min_ms,max_ms,bytes_per_inf,bw_Bps_median,bw_Bps_min,bw_Bps_max,pct_of_peak,pct_of_port,arm_threads,arm_ms_median,load1_start
+2022-11-08T14:57:29,p8n1_hp0_300,int8,1,16,300,2dce86fb8124b6e3b9bc2d887343b84a,5,5,7.196177,7.195235,7.196306,16777216,2.331407e+09,2.331365e+09,2.331712e+09,54.68,48.57,4,7.860440,0.15
+2026-11-19T14:38:01,p8n2_hp02_300,int8,2,16,300,ff94d23cc6c363992b3a04cbce43fc5e,5,5,7.201436,7.200207,7.202660,16777216,2.329704e+09,2.329308e+09,2.330102e+09,54.64,24.27,4,7.899750,0.00

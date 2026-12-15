@@ -1,0 +1,229 @@
+
+
+================================================================
+== Synthesis Summary Report of 'krnl_fc'
+================================================================
++ General Information: 
+    * Date:           Tue Dec  1 13:05:37 2026
+    * Version:        2023.2 (Build 4023990 on Oct 11 2023)
+    * Project:        krnl_fc
+    * Solution:       hls (Vitis Kernel Flow Target)
+    * Product family: zynquplus
+    * Target device:  xczu3eg-sbva484-1-i
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +---------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+------------+-----------+-----+
+    |                   Modules                   | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |         |         |            |           |     |
+    |                   & Loops                   | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|  BRAM   |   DSP   |     FF     |    LUT    | URAM|
+    +---------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+------------+-----------+-----+
+    |+ krnl_fc*                                   |     -|  0.00|        -|          -|         -|        -|     -|  dataflow|  24 (5%)|  14 (3%)|   4684 (3%)|  4363 (6%)|    -|
+    | + rd_engine*                                |     -|  0.00|        -|          -|         -|        -|     -|  dataflow|   8 (1%)|  14 (3%)|   3424 (2%)|  2904 (4%)|    -|
+    |  + rd_load                                  |     -|  0.00|        -|          -|         -|        -|     -|        no|        -|   7 (1%)|  1218 (~0%)|   757 (1%)|    -|
+    |   + rd_load_Pipeline_load_iters_load_beats  |     -|  0.00|        -|          -|         -|        -|     -|        no|        -|        -|   534 (~0%)|  381 (~0%)|    -|
+    |    o load_iters_load_beats                  |     -|  2.41|        -|          -|        74|        1|     -|       yes|        -|        -|           -|          -|    -|
+    |  + rd_sum                                   |     -|  0.00|        -|          -|         -|        -|     -|        no|        -|   7 (1%)|   870 (~0%)|   738 (1%)|    -|
+    |   + rd_sum_Pipeline_sum_iters_sum_beats     |     -|  0.00|        -|          -|         -|        -|     -|        no|        -|        -|   184 (~0%)|  408 (~0%)|    -|
+    |    o sum_iters_sum_beats                    |     -|  2.41|        -|          -|         3|        1|     -|       yes|        -|        -|           -|          -|    -|
+    |  + entry_proc                               |     -|  1.21|        0|      0.000|         -|        0|     -|        no|        -|        -|     3 (~0%)|   29 (~0%)|    -|
+    |  + rd_store                                 |     -|  0.00|        -|          -|         -|        -|     -|        no|        -|        -|   582 (~0%)|   899 (1%)|    -|
+    |   o store_iters                             |     -|  2.41|        -|          -|      4171|        -|     -|        no|        -|        -|           -|          -|    -|
+    |    + rd_store_Pipeline_store_rows           |     -|  0.00|     4168|  1.375e+04|         -|     4168|     -|        no|        -|        -|   415 (~0%)|  653 (~0%)|    -|
+    |     o store_rows                            |     -|  2.41|     4166|  1.375e+04|        72|        1|  4096|       yes|        -|        -|           -|          -|    -|
+    +---------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+------------+-----------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | 128 -> 128 | 64            | 64      | slave  | 0        | 512       | 64           | 16           | 16          | 16          | BRAM=16           |
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 7             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| Interface     | Register | Offset | Width | Access | Description                      | Bit Fields                                                                         |
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+| s_axi_control | CTRL     | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 4=AP_CONTINUE 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER     | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                                           |
+| s_axi_control | IP_IER   | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                                      |
+| s_axi_control | IP_ISR   | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                                      |
+| s_axi_control | w0_1     | 0x10   | 32    | W      | Data signal of w0                |                                                                                    |
+| s_axi_control | w0_2     | 0x14   | 32    | W      | Data signal of w0                |                                                                                    |
+| s_axi_control | x0_1     | 0x1c   | 32    | W      | Data signal of x0                |                                                                                    |
+| s_axi_control | x0_2     | 0x20   | 32    | W      | Data signal of x0                |                                                                                    |
+| s_axi_control | y0_1     | 0x28   | 32    | W      | Data signal of y0                |                                                                                    |
+| s_axi_control | y0_2     | 0x2c   | 32    | W      | Data signal of y0                |                                                                                    |
+| s_axi_control | n        | 0x34   | 32    | W      | Data signal of n                 |                                                                                    |
+| s_axi_control | n_iter   | 0x3c   | 32    | W      | Data signal of n_iter            |                                                                                    |
++---------------+----------+--------+-------+--------+----------------------------------+------------------------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+---------------+-----------+
+| Interface | Type          | Ports     |
++-----------+---------------+-----------+
+| ap_clk    | clock         | ap_clk    |
+| ap_rst_n  | reset         | ap_rst_n  |
+| interrupt | interrupt     | interrupt |
+| ap_ctrl   | ap_ctrl_chain |           |
++-----------+---------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+---------------------+
+| Argument | Direction | Datatype            |
++----------+-----------+---------------------+
+| w0       | inout     | beat_t const *      |
+| x0       | inout     | signed char const * |
+| y0       | inout     | long int*           |
+| n        | in        | int                 |
+| n_iter   | in        | int                 |
++----------+-----------+---------------------+
+
+* SW-to-HW Mapping
++----------+---------------+-----------+----------+----------------------------------+
+| Argument | HW Interface  | HW Type   | HW Usage | HW Info                          |
++----------+---------------+-----------+----------+----------------------------------+
+| w0       | m_axi_gmem0   | interface |          |                                  |
+| w0       | s_axi_control | register  | offset   | name=w0_1 offset=0x10 range=32   |
+| w0       | s_axi_control | register  | offset   | name=w0_2 offset=0x14 range=32   |
+| x0       | m_axi_gmem0   | interface |          |                                  |
+| x0       | s_axi_control | register  | offset   | name=x0_1 offset=0x1c range=32   |
+| x0       | s_axi_control | register  | offset   | name=x0_2 offset=0x20 range=32   |
+| y0       | m_axi_gmem0   | interface |          |                                  |
+| y0       | s_axi_control | register  | offset   | name=y0_1 offset=0x28 range=32   |
+| y0       | s_axi_control | register  | offset   | name=y0_2 offset=0x2c range=32   |
+| n        | s_axi_control | register  |          | name=n offset=0x34 range=32      |
+| n_iter   | s_axi_control | register  |          | name=n_iter offset=0x3c range=32 |
++----------+---------------+-----------+----------+----------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+----------+-------+------------+-------------------------------------------------------+
+| HW Interface | Direction | Length   | Width | Loop       | Loop Location                                         |
++--------------+-----------+----------+-------+------------+-------------------------------------------------------+
+| m_axi_gmem0  | read      | variable | 128   | load_beats | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:45:9 |
++--------------+-----------+----------+-------+------------+-------------------------------------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+--------------------------------------------------------+-----------+--------------+----------+-------------+--------------------------------------------------------+------------+------------------------------------------------+
+| HW Interface | Variable | Access Location                                        | Direction | Burst Status | Length   | Loop        | Loop Location                                          | Resolution | Problem                                        |
++--------------+----------+--------------------------------------------------------+-----------+--------------+----------+-------------+--------------------------------------------------------+------------+------------------------------------------------+
+| m_axi_gmem0  | w        | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:48:5  | read      | Widen Fail   |          | load_beats  | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:45:9  | 214-234    | Sequential access length is not divisible by 2 |
+| m_axi_gmem0  | w        | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:48:5  | read      | Fail         |          | load_iters  | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:42:5  | 214-229    | Could not analyze pattern                      |
+| m_axi_gmem0  | w        | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:48:5  | read      | Inferred     | variable | load_beats  | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:45:9  |            |                                                |
+| m_axi_gmem0  | y        | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:111:7 | write     | Widen Fail   |          | store_rows  | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:104:9 | 214-234    | Sequential access length is not divisible by 2 |
+| m_axi_gmem0  | y        | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:111:7 | write     | Fail         |          | store_iters | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:100:5 | 214-229    | Could not analyze pattern                      |
+| m_axi_gmem0  | y        | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:111:7 | write     | Inferred     | variable | store_rows  | /scratch/643_vitis_<user>/project/hw/krnl_rd.cpp:104:9 |            |                                                |
++--------------+----------+--------------------------------------------------------+-----------+--------------+----------+-------------+--------------------------------------------------------+------------+------------------------------------------------+
+
+    * Resolution URL: docs.xilinx.com/access/sources/dita/topic?Doc_Version=2023.2%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++---------------------------------------------+-----+--------+------------+-----+--------+---------+
+| Name                                        | DSP | Pragma | Variable   | Op  | Impl   | Latency |
++---------------------------------------------+-----+--------+------------+-----+--------+---------+
+| + krnl_fc                                   | 14  |        |            |     |        |         |
+|  + rd_engine                                | 14  |        |            |     |        |         |
+|   + rd_load                                 | 7   |        |            |     |        |         |
+|     p_neg_fu_149_p2                         |     |        | p_neg      | sub | fabric | 0       |
+|     p_neg_t_fu_169_p2                       |     |        | p_neg_t    | sub | fabric | 0       |
+|     mul_31ns_29s_32_5_1_U9                  | 3   |        | mul2       | mul | auto   | 4       |
+|     mul_32ns_32ns_64_5_1_U10                | 4   |        | bound      | mul | auto   | 4       |
+|    + rd_load_Pipeline_load_iters_load_beats | 0   |        |            |     |        |         |
+|      add_ln42_fu_153_p2                     |     |        | add_ln42   | add | fabric | 0       |
+|      add_ln45_fu_176_p2                     |     |        | add_ln45   | add | fabric | 0       |
+|   + rd_sum                                  | 7   |        |            |     |        |         |
+|     sub_ln70_fu_119_p2                      |     |        | sub_ln70   | sub | fabric | 0       |
+|     sub_ln70_1_fu_154_p2                    |     |        | sub_ln70_1 | sub | fabric | 0       |
+|     last_b_fu_190_p2                        |     |        | last_b     | add | fabric | 0       |
+|     mul_31ns_29s_32_5_1_U24                 | 3   |        | mul4       | mul | auto   | 4       |
+|     mul_32ns_32ns_64_5_1_U25                | 4   |        | bound      | mul | auto   | 4       |
+|    + rd_sum_Pipeline_sum_iters_sum_beats    | 0   |        |            |     |        |         |
+|      add_ln74_fu_119_p2                     |     |        | add_ln74   | add | fabric | 0       |
+|      add_ln85_fu_185_p2                     |     |        | add_ln85   | add | fabric | 0       |
+|      add_ln85_1_fu_191_p2                   |     |        | add_ln85_1 | add | fabric | 0       |
+|      b_3_fu_130_p2                          |     |        | b_3        | add | fabric | 0       |
+|   + rd_store                                | 0   |        |            |     |        |         |
+|     add_ln100_fu_123_p2                     |     |        | add_ln100  | add | fabric | 0       |
+|    + rd_store_Pipeline_store_rows           | 0   |        |            |     |        |         |
+|      add_ln104_fu_125_p2                    |     |        | add_ln104  | add | fabric | 0       |
+|      add_ln111_fu_147_p2                    |     |        | add_ln111  | add | fabric | 0       |
++---------------------------------------------+-----+--------+------------+-----+--------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------+--------------+-------------+------+------+--------+------------+--------+---------+------------------+
+| Name              | Usage        | Type        | BRAM | URAM | Pragma | Variable   | Impl   | Latency | Bitwidth, Depth, |
+|                   |              |             |      |      |        |            |        |         | Banks            |
++-------------------+--------------+-------------+------+------+--------+------------+--------+---------+------------------+
+| + krnl_fc         |              |             | 24   | 0    |        |            |        |         |                  |
+|   control_s_axi_U | interface    | s_axilite   |      |      |        |            |        |         |                  |
+|   gmem0_m_axi_U   | interface    | m_axi       | 16   |      |        |            |        |         |                  |
+|  + rd_engine      |              |             | 8    | 0    |        |            |        |         |                  |
+|    y_c_U          | fifo channel | scalar prop |      |      |        | y_c        | srl    | 0       | 64, 4, 1         |
+|    ws_U           | fifo channel | stream      | 8    |      |        | ws         | memory | 0       | 128, 64, 1       |
+|    n_c9_U         | fifo channel | scalar prop |      |      |        | n_c9       | srl    | 0       | 32, 2, 1         |
+|    n_iter_c10_U   | fifo channel | scalar prop |      |      |        | n_iter_c10 | srl    | 0       | 32, 2, 1         |
+|    cs_U           | fifo channel | stream      |      |      |        | cs         | srl    | 0       | 32, 16, 1        |
+|    n_c_U          | fifo channel | scalar prop |      |      |        | n_c        | srl    | 0       | 32, 2, 1         |
+|    n_iter_c_U     | fifo channel | scalar prop |      |      |        | n_iter_c   | srl    | 0       | 32, 2, 1         |
++-------------------+--------------+-------------+------+------+--------+------------+--------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Pragmas with Warnings
++----------+---------+------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Type     | Options | Location                                       | Messages                                                                                                                                                                           |
++----------+---------+------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| dataflow |         | ../../../project/hw/krnl_rd.cpp:164 in krnl_fc | Since the only kind of statements allowed in a canonical dataflow region are variable declarations and function calls, the compiler may not be able to correctly handle the region |
++----------+---------+------------------------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+* Valid Pragma Syntax
++----------------+-------------------------------------------------------------------------------------+--------------------------------------------------+
+| Type           | Options                                                                             | Location                                         |
++----------------+-------------------------------------------------------------------------------------+--------------------------------------------------+
+| loop_tripcount | min = 133120 max = 4194304                                                          | ../../../project/hw/krnl_rd.cpp:46 in rd_load    |
+| pipeline       | II = 1                                                                              | ../../../project/hw/krnl_rd.cpp:47 in rd_load    |
+| loop_tripcount | min = 133120 max = 4194304                                                          | ../../../project/hw/krnl_rd.cpp:77 in rd_sum     |
+| pipeline       | II = 1                                                                              | ../../../project/hw/krnl_rd.cpp:78 in rd_sum     |
+| unroll         |                                                                                     | ../../../project/hw/krnl_rd.cpp:82 in rd_sum     |
+| loop_tripcount | min = 1024 max = 4096                                                               | ../../../project/hw/krnl_rd.cpp:105 in rd_store  |
+| pipeline       | II = 1                                                                              | ../../../project/hw/krnl_rd.cpp:106 in rd_store  |
+| loop_flatten   | off                                                                                 | ../../../project/hw/krnl_rd.cpp:107 in rd_store  |
+| dataflow       |                                                                                     | ../../../project/hw/krnl_rd.cpp:122 in rd_engine |
+| stream         | variable = ws depth = 64                                                            | ../../../project/hw/krnl_rd.cpp:124 in rd_engine |
+| stream         | variable = cs depth = 16                                                            | ../../../project/hw/krnl_rd.cpp:126 in rd_engine |
+| interface      | m_axi port = w0 bundle = gmem0 max_read_burst_length = 64 num_read_outstanding = 16 | ../../../project/hw/krnl_rd.cpp:135 in krnl_fc   |
+| interface      | m_axi port = x0 bundle = gmem0                                                      | ../../../project/hw/krnl_rd.cpp:136 in krnl_fc   |
+| interface      | m_axi port = y0 bundle = gmem0                                                      | ../../../project/hw/krnl_rd.cpp:137 in krnl_fc   |
++----------------+-------------------------------------------------------------------------------------+--------------------------------------------------+
+
+

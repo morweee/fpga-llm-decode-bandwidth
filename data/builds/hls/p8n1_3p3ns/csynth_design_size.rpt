@@ -1,0 +1,59 @@
+================================================================
+== Design Size Report
+================================================================
+
+* Total Instructions per Compilation Phase
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Phase         | Step                        | Instructions | Description                                                                            |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Compile/Link  |                             | 301          | After all functions are compiled and linked into a single design                       |
+|               |                             |              |                                                                                        |
+| Unroll/Inline |                             |              | After user unroll and inline pragmas are applied                                       |
+|               | (1) unroll                  | 409          | user unroll pragmas are applied                                                        |
+|               | (2) simplification          | 311          | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                  | 310          | user inline pragmas are applied                                                        |
+|               | (4) simplification          | 307          | simplification of applied user inline pragmas                                          |
+|               |                             |              |                                                                                        |
+| Array/Struct  |                             |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
+|               | (1) array partition         | 780          | user array partition pragmas are applied                                               |
+|               | (2) simplification          | 414          | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate  | 417          | user struct aggregate/disaggregate pragmas are applied                                 |
+|               | (4) array reshape           | 457          | apply array reshape pragmas                                                            |
+|               | (5) access patterns         | 467          | array access pattern optmizations                                                      |
+|               |                             |              |                                                                                        |
+| Performance   |                             |              | After transformations are applied to meet performance pragma targets                   |
+|               | (1) loop simplification     | 467          | loop and instruction simplification                                                    |
+|               | (2) parallelization         | 462          | loops are unrolled or pipelined to meet performance targets                            |
+|               | (3) array partition         | 462          | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification          | 462          | simplification of design after performance transformations                             |
+|               |                             |              |                                                                                        |
+| HW Transforms |                             |              | After hardware transfomations                                                          |
+|               | (1) lowering                | 484          | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations           | 520          | high level synthesis optimizations                                                     |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+
+* Instructions per Function for each Compilation Phase
++------------------------+-----------------+--------------+---------------+--------------+-------------+---------------+
+| Function               | Location        | Compile/Link | Unroll/Inline | Array/Struct | Performance | HW Transforms |
++------------------------+-----------------+--------------+---------------+--------------+-------------+---------------+
+| + krnl_fc              | krnl_fc.cpp:246 | 301          | 307           | 467          | 462         | 520           |
+|  + fc_engine           | krnl_fc.cpp:230 | 294          | 291           | 453          | 448         | 499           |
+|   + fc_load            | krnl_fc.cpp:66  |  64          |  37           |  69          |  68         |  82           |
+|    + fc_rows_of_port   | fc_params.h:87  |  18          |               |              |             |               |
+|       fc_rows_per_port | fc_params.h:86  |   4          |               |              |             |               |
+|   + fc_compute         | krnl_fc.cpp:89  | 136          | 207           | 348          | 345         | 360           |
+|    + fc_rows_of_port   | fc_params.h:87  |  18          |               |              |             |               |
+|       fc_rows_per_port | fc_params.h:86  |   4          |               |              |             |               |
+|   + fc_store           | krnl_fc.cpp:216 |  54          |  22           |  23          |  22         |  39           |
+|    + fc_rows_of_port   | fc_params.h:87  |  18          |               |              |             |               |
+|       fc_rows_per_port | fc_params.h:86  |   4          |               |              |             |               |
++------------------------+-----------------+--------------+---------------+--------------+-------------+---------------+
+
+* Design Size Message Settings
++---------------------------------------------+--------+------------------------------------------------------------------+
+| Message Setting                             | Value  | Description                                                      |
++---------------------------------------------+--------+------------------------------------------------------------------+
+| config_compile -design_size_maximum_warning | 100000 | Show a warning when total design instructions exceeds this value |
++---------------------------------------------+--------+------------------------------------------------------------------+
+
+

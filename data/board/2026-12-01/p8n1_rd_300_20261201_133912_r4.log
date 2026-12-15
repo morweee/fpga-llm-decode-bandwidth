@@ -1,0 +1,14 @@
+INFO: int8, NPORTS=1, PORT_BYTES=16, LANES=16, n=4096, weight stream 16777216 bytes
+INFO: read-only probe, row stride 1, base offset 0 beats (0 bytes); the output is a checksum, not y
+
+krnl_fc int8 NPORTS=1 PORT_BYTES=16  n=4096  n_iter=100  n_calls=20
+latency per inference   median 7.191653 ms  (min 7.189404, max 7.196562)
+single-inference call   7.340260 ms  (includes launch cost)
+weight bytes per inf    16777216
+achieved bandwidth      2.3329e+09 bytes/s  (54.71% of 4.264e9 LPDDR4 peak, 97.20% of 1 x 2.4e+09 port limit)
+ARM baseline (4 thr)    8.227370 ms per inference, same packed data
+concurrent (4 ARM thr)  kernel median 8.731600 ms/inf (1.9214e+09 B/s), ARM 2.8582e+08 B/s, kernel + ARM 2.2073e+09 B/s
+concurrent range        kernel 8.724453 to 8.736554 ms/inf, sum 2.2045e+09 to 2.2090e+09 B/s
+alone for comparison    kernel 2.3329e+09 B/s, ARM (4 thr) 2.0392e+09 B/s
+check vs C++ reference  0 mismatches; rel L2 error vs fp64 truth n/a (read-only probe)
+TEST PASSED

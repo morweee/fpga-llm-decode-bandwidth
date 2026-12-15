@@ -1,0 +1,11 @@
+    dpll_post_src                     0        0        0    33333333          0     0  50000         Y
+    dpll_pre_src                      0        0        0    33333333          0     0  50000         Y
+       dpll_int                       0        0        0  2133333312          0     0  50000         Y
+          dpll_half                   0        0        0  1066666656          0     0  50000         Y
+             dpll_int_mux             0        0        0  1066666656          0     0  50000         Y
+                dpll                  0        0        0  1066666656          0     0  50000         Y
+                   dpll_to_lpd        0        0        0   355555552          0     0  50000         Y
+DPLL_CTRL
+0x00014000
+DDR_CTRL
+0x01000400

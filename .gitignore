@@ -1,0 +1,19 @@
+# generated test vectors, about 120 MB: regenerate with  python3 sw/fc_ref.py  (vectors/512 is kept)
+vectors/4096/
+# laptop testbench binaries from  make test
+hw/build/
+# site-specific build settings (see scripts/site.env.example)
+scripts/site.env
+# Vitis build output, if any is copied here
+*.xclbin
+*.xo
+BOOT.BIN
+_x/
+.Xil/
+# local-only material: board bundles, IDE screenshots, slide sources
+board_runs/
+screenshots/
+proposal/
+# OS and editor noise
+.DS_Store
+__pycache__/
